@@ -1,5 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 from pymongo import MongoClient
+from flask import jsonify
+
 
 app = Flask(__name__)
 
@@ -11,6 +13,11 @@ collection = db["students"]
 @app.route('/')
 def form():
     return render_template('form.html')
+
+@app.route('/api/students')
+def get_students():
+    students = list(collection.find({}, {"_id": 0}))
+    return jsonify(students)
 
 @app.route('/submit', methods=['POST'])
 def submit():
