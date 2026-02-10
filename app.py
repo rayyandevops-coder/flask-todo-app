@@ -18,6 +18,15 @@ def todo():
 def form():
     return render_template('form.html')
 
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo():
+    data = {
+        "itemName": request.form['itemName'],
+        "itemDescription": request.form['itemDescription']
+    }
+    db.todo.insert_one(data)
+    return "Item Added!"
+
 @app.route('/api/students')
 def get_students():
     students = list(collection.find({}, {"_id": 0}))
