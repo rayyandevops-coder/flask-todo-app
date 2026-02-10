@@ -10,6 +10,10 @@ client = MongoClient("mongodb+srv://user1:rayyan@cluster0.oqmselk.mongodb.net/?a
 db = client["studentDB"]
 collection = db["students"]
 
+@app.route('/todo')
+def todo():
+    return render_template('todo.html')
+
 @app.route('/')
 def form():
     return render_template('form.html')
